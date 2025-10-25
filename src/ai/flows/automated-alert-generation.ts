@@ -35,15 +35,11 @@ const alertPrompt = ai.definePrompt({
   name: 'alertPrompt',
   input: {schema: AlertInputSchema},
   output: {schema: AlertOutputSchema},
-  prompt: `You are an AI system designed to analyze system metrics and threat detection results and generate alerts for system administrators.
+  system: `You are an AI system designed to analyze system metrics and threat detection results and generate alerts for system administrators.
 
-  Analyze the following system metrics and threat detection results to identify potential risks and anomalies. Provide a clear description of the potential risk and suggest actions to address it.
-
-  System Metrics: {{{systemMetrics}}}
-  Threat Detection Results: {{{threatDetectionResults}}}
-
-  Alert Description:
-  Suggested Actions:`,
+  Analyze the following system metrics and threat detection results to identify potential risks and anomalies. Provide a clear description of the potential risk and suggest actions to address it.`,
+  prompt: `System Metrics: {{{systemMetrics}}}
+Threat Detection Results: {{{threatDetectionResults}}}`,
 });
 
 // Define the flow

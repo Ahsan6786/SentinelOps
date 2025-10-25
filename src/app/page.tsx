@@ -45,7 +45,9 @@ export default function Home() {
             <div className="mt-8 flex justify-center gap-4">
               <Button asChild size="lg">
                 <Link href="/dashboard">
-                  Go to Dashboard <ArrowRight className="ml-2 h-5 w-5" />
+                  <>
+                    Go to Dashboard <ArrowRight className="ml-2 h-5 w-5" />
+                  </>
                 </Link>
               </Button>
             </div>
@@ -75,7 +77,7 @@ export default function Home() {
                     <CardTitle className="font-headline text-2xl">{feature.title}</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-muted-foreground">
+                    <p className="text-muted-foreground mt-2">
                       {feature.description}
                     </p>
                   </CardContent>

@@ -42,29 +42,30 @@ export function MetricsDashboard() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Mock API endpoint: https://backend.sentinelops.com/metrics
-    const interval = setInterval(() => {
-      setMetrics((prevMetrics) => {
-        const newCpu = Math.min(100, Math.max(0, prevMetrics.cpu + (Math.random() - 0.5) * 5));
-        const newMemory = Math.min(100, Math.max(0, prevMetrics.memory + (Math.random() - 0.5) * 3));
-        const newRequests = prevMetrics.requests + Math.floor(Math.random() * 10);
-        const newErrors = prevMetrics.errors + (Math.random() > 0.95 ? 1 : 0);
+    const fetchMetrics = async () => {
+      try {
+        const response = await fetch('https://backend.sentinelops.com/metrics');
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        const data: SystemMetrics = await response.json();
         
         const now = new Date();
         const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
-        setCpuHistory(prev => [...prev.slice(-29), { time, cpu: parseFloat(newCpu.toFixed(1)) }]);
-        setMemoryHistory(prev => [...prev.slice(-29), { time, memory: parseFloat(newMemory.toFixed(1)) }]);
-
-        return {
-          cpu: newCpu,
-          memory: newMemory,
-          requests: newRequests,
-          errors: newErrors,
-        };
-      });
-      if(loading) setLoading(false);
-    }, 2000);
+        setMetrics(data);
+        setCpuHistory(prev => [...prev.slice(-29), { time, cpu: parseFloat(data.cpu.toFixed(1)) }]);
+        setMemoryHistory(prev => [...prev.slice(-29), { time, memory: parseFloat(data.memory.toFixed(1)) }]);
+        
+        if (loading) setLoading(false);
+      } catch (error) {
+        console.error("Failed to fetch metrics:", error);
+        // Optionally handle error state in UI
+      }
+    };
+    
+    fetchMetrics();
+    const interval = setInterval(fetchMetrics, 3000);
 
     return () => clearInterval(interval);
   }, [loading]);

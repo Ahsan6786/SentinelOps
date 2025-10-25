@@ -38,7 +38,7 @@ export function ThreatStatus() {
     const interval = setInterval(fetchStatus, 5000);
 
     return () => clearInterval(interval);
-  }, [isThreat]);
+  }, []);
 
   if (!status) {
     return (

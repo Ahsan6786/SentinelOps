@@ -67,7 +67,7 @@ export function MetricsDashboard() {
     const interval = setInterval(fetchMetrics, 3000);
 
     return () => clearInterval(interval);
-  }, [loading]);
+  }, []);
 
   if (loading) {
     return (

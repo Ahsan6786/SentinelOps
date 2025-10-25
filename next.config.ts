@@ -35,15 +35,15 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/api/metrics',
-        destination: 'http://127.0.0.1:5050/metrics',
+        destination: 'https://rocio-preliterate-harlan.ngrok-free.dev/metrics',
       },
       {
         source: '/api/threat',
-        destination: 'http://127.0.0.1:5050/threat',
+        destination: 'https://rocio-preliterate-harlan.ngrok-free.dev/threat',
       },
       {
         source: '/api/reports',
-        destination: 'http://127.0.0.1:5050/reports',
+        destination: 'https://rocio-preliterate-harlan.ngrok-free.dev/reports',
       },
     ]
   },

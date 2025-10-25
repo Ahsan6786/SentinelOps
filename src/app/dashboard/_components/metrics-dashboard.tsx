@@ -63,7 +63,7 @@ export function MetricsDashboard() {
       }
     };
     
-    fetchMetrics(); // Initial call
+    fetchMetrics(); 
     const interval = setInterval(fetchMetrics, 3000);
 
     return () => clearInterval(interval);

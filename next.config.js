@@ -1,7 +1,5 @@
-import type {NextConfig} from 'next';
-
-const nextConfig: NextConfig = {
-  /* config options here */
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
@@ -23,13 +21,25 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
       {
-        protocol: 'https'
-        ,
+        protocol: 'https',
         hostname: 'picsum.photos',
         port: '',
         pathname: '/**',
       },
     ],
+  },
+  async headers() {
+    return [
+      {
+        source: '/api/:path*',
+        headers: [
+          {
+            key: 'ngrok-skip-browser-warning',
+            value: 'true',
+          },
+        ],
+      },
+    ];
   },
   async rewrites() {
     return [
@@ -45,8 +55,8 @@ const nextConfig: NextConfig = {
         source: '/api/reports',
         destination: 'https://rocio-preliterate-harlan.ngrok-free.dev/reports',
       },
-    ]
+    ];
   },
 };
 
-export default nextConfig;
+module.exports = nextConfig;

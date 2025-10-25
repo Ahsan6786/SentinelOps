@@ -13,15 +13,15 @@ export default function ReportsPage() {
 
     switch (format) {
       case 'pdf':
-        url = 'https://backend.sentinelops.com/reports/weekly.pdf';
+        url = 'https://json-server.dev.stytch.com/reports/weekly.pdf';
         filename = `weekly_summary_${new Date().toISOString().split('T')[0]}.pdf`;
         break;
       case 'csv':
-        url = 'https://backend.sentinelops.com/reports/weekly.csv';
+        url = 'https://json-server.dev.stytch.com/reports/weekly.csv';
         filename = `weekly_summary_${new Date().toISOString().split('T')[0]}.csv`;
         break;
       case 'log':
-        url = 'https://backend.sentinelops.com/reports';
+        url = 'https://json-server.dev.stytch.com/reports';
         filename = `sentinelops_logs_${new Date().toISOString().split('T')[0]}.log`;
         break;
     }

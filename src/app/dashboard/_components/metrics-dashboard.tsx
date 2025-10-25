@@ -44,7 +44,7 @@ export function MetricsDashboard() {
   useEffect(() => {
     const fetchMetrics = async () => {
       try {
-        const response = await fetch('https://backend.sentinelops.com/metrics');
+        const response = await fetch('https://json-server.dev.stytch.com/metrics');
         if (!response.ok) {
           throw new Error('Network response was not ok');
         }

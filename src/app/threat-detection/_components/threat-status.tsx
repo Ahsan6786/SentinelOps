@@ -27,22 +27,7 @@ export function ThreatStatus() {
   const [showAlert, setShowAlert] = useState(false);
 
   useEffect(() => {
-    const fetchStatus = async () => {
-      try {
-        const response = await fetch('https://json-server.dev.stytch.com/threat');
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        const data: ThreatStatusType = await response.json();
-        setStatus(data);
-        const threatDetected = data.status === "Threat Detected";
-        if (threatDetected && !isThreat) { // Only show alert on new threat
-            setShowAlert(true);
-        }
-        setIsThreat(threatDetected);
-      } catch (error) {
-        console.error("Failed to fetch threat status:", error);
-        // Fallback to random status generation on fetch failure
+    const generateStatus = () => {
         const randomStatus = Math.random() > 0.8 ? threatStatus : safeStatus;
         randomStatus.last_scan = new Date().toISOString();
         setStatus(randomStatus);
@@ -51,11 +36,10 @@ export function ThreatStatus() {
             setShowAlert(true);
         }
         setIsThreat(threatDetected);
-      }
     };
     
-    fetchStatus();
-    const interval = setInterval(fetchStatus, 5000);
+    generateStatus();
+    const interval = setInterval(generateStatus, 5000);
 
     return () => clearInterval(interval);
   }, [isThreat]);

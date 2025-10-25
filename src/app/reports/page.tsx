@@ -8,20 +8,21 @@ import { Download } from "lucide-react";
 
 export default function ReportsPage() {
   const handleDownload = (format: 'pdf' | 'csv' | 'log') => {
-    let url = '';
+    // NOTE: Using placeholder URLs as the backend is not available.
+    let url = '#';
     let filename = 'report';
 
     switch (format) {
       case 'pdf':
-        url = 'https://json-server.dev.stytch.com/reports/weekly.pdf';
+        url = 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf';
         filename = `weekly_summary_${new Date().toISOString().split('T')[0]}.pdf`;
         break;
       case 'csv':
-        url = 'https://json-server.dev.stytch.com/reports/weekly.csv';
+        url = 'data:text/csv;charset=utf-8,header1,header2\nvalue1,value2';
         filename = `weekly_summary_${new Date().toISOString().split('T')[0]}.csv`;
         break;
       case 'log':
-        url = 'https://json-server.dev.stytch.com/reports';
+        url = 'data:text/plain;charset=utf-8,system.log: No errors found.';
         filename = `sentinelops_logs_${new Date().toISOString().split('T')[0]}.log`;
         break;
     }

@@ -42,44 +42,28 @@ export function MetricsDashboard() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchMetrics = async () => {
-      try {
-        const response = await fetch('https://json-server.dev.stytch.com/metrics');
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        const data: SystemMetrics = await response.json();
-        
-        const now = new Date();
-        const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    const generateMetrics = () => {
+      const now = new Date();
+      const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const randomCpu = Math.random() * 100;
+      const randomMemory = Math.random() * 100;
+      
+      const newMetrics: SystemMetrics = {
+        cpu: randomCpu,
+        memory: randomMemory,
+        requests: metrics.requests + Math.floor(Math.random() * 10),
+        errors: metrics.errors + (Math.random() > 0.95 ? 1 : 0),
+      };
 
-        setMetrics(data);
-        setCpuHistory(prev => [...prev.slice(-29), { time, cpu: parseFloat(data.cpu.toFixed(1)) }]);
-        setMemoryHistory(prev => [...prev.slice(-29), { time, memory: parseFloat(data.memory.toFixed(1)) }]);
-        
-        if (loading) setLoading(false);
-      } catch (error) {
-        console.error("Failed to fetch metrics:", error);
-        // Fallback to random data generation on fetch failure
-        const now = new Date();
-        const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        const randomCpu = Math.random() * 100;
-        const randomMemory = Math.random() * 100;
-        const newMetrics = {
-            cpu: randomCpu,
-            memory: randomMemory,
-            requests: metrics.requests + Math.floor(Math.random() * 10),
-            errors: metrics.errors + (Math.random() > 0.95 ? 1 : 0),
-        };
-        setMetrics(newMetrics);
-        setCpuHistory(prev => [...prev.slice(-29), { time, cpu: parseFloat(newMetrics.cpu.toFixed(1)) }]);
-        setMemoryHistory(prev => [...prev.slice(-29), { time, memory: parseFloat(newMetrics.memory.toFixed(1)) }]);
-        if (loading) setLoading(false);
-      }
+      setMetrics(newMetrics);
+      setCpuHistory(prev => [...prev.slice(-29), { time, cpu: parseFloat(newMetrics.cpu.toFixed(1)) }]);
+      setMemoryHistory(prev => [...prev.slice(-29), { time, memory: parseFloat(newMetrics.memory.toFixed(1)) }]);
+      
+      if (loading) setLoading(false);
     };
     
-    fetchMetrics();
-    const interval = setInterval(fetchMetrics, 3000);
+    generateMetrics(); // Initial call
+    const interval = setInterval(generateMetrics, 3000);
 
     return () => clearInterval(interval);
   }, [loading, metrics.requests, metrics.errors]);

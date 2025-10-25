@@ -23,12 +23,29 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
       {
-        protocol: 'https',
+        protocol: 'https'
+        ,
         hostname: 'picsum.photos',
         port: '',
         pathname: '/**',
       },
     ],
+  },
+  async rewrites() {
+    return [
+      {
+        source: '/api/metrics',
+        destination: 'http://127.0.0.1:5050/metrics',
+      },
+      {
+        source: '/api/threat',
+        destination: 'http://127.0.0.1:5050/threat',
+      },
+      {
+        source: '/api/reports',
+        destination: 'http://127.0.0.1:5050/reports',
+      },
+    ]
   },
 };
 

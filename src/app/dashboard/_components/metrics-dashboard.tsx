@@ -44,7 +44,7 @@ export function MetricsDashboard() {
   useEffect(() => {
     const fetchMetrics = async () => {
       try {
-        const response = await fetch(process.env.NEXT_PUBLIC_METRICS_API!);
+        const response = await fetch('/api/metrics');
         if (!response.ok) {
           throw new Error('Network response was not ok');
         }

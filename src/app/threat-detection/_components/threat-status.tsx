@@ -17,7 +17,7 @@ export function ThreatStatus() {
   useEffect(() => {
     const fetchStatus = async () => {
         try {
-            const response = await fetch(process.env.NEXT_PUBLIC_THREAT_API!);
+            const response = await fetch('/api/threat');
             if (!response.ok) {
                 throw new Error('Network response was not ok');
             }

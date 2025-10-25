@@ -21,7 +21,7 @@ export default function ReportsPage() {
         filename = `weekly_summary_${new Date().toISOString().split('T')[0]}.csv`;
         break;
       case 'log':
-        url = process.env.NEXT_PUBLIC_REPORTS_API || '#';
+        url = '/api/reports';
         filename = `sentinelops_logs_${new Date().toISOString().split('T')[0]}.log`;
         break;
     }

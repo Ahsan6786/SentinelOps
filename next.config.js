@@ -31,7 +31,8 @@ const nextConfig = {
   async headers() {
     return [
       {
-        source: '/api/:path*',
+        // This applies to all routes handled by the Next.js server.
+        source: '/:path*',
         headers: [
           {
             key: 'ngrok-skip-browser-warning',

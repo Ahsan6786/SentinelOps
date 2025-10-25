@@ -34,9 +34,7 @@ export function AppSidebarContent() {
             <Logo />
         </div>
         <div className="group-data-[collapsible=icon]:hidden">
-            <SidebarTrigger asChild>
-                <Button variant="ghost" size="icon" className="md:flex hidden" />
-            </SidebarTrigger>
+            <SidebarTrigger className="md:flex hidden" />
             {isMobile && <Button variant="ghost" size="icon" onClick={toggleSidebar}><PanelLeft /></Button>}
         </div>
       </SidebarHeader>

@@ -8,7 +8,6 @@ import { Download } from "lucide-react";
 
 export default function ReportsPage() {
   const handleDownload = (format: 'pdf' | 'csv' | 'log') => {
-    // NOTE: Using placeholder URLs as the backend is not available.
     let url = '#';
     let filename = 'report';
 
@@ -22,7 +21,7 @@ export default function ReportsPage() {
         filename = `weekly_summary_${new Date().toISOString().split('T')[0]}.csv`;
         break;
       case 'log':
-        url = 'data:text/plain;charset=utf-8,system.log: No errors found.';
+        url = process.env.NEXT_PUBLIC_REPORTS_API || '#';
         filename = `sentinelops_logs_${new Date().toISOString().split('T')[0]}.log`;
         break;
     }
@@ -30,6 +29,7 @@ export default function ReportsPage() {
     const link = document.createElement('a');
     link.href = url;
     link.setAttribute('download', filename);
+    link.setAttribute('target', '_blank');
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

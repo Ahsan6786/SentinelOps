@@ -9,37 +9,33 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogAction, AlertDialogFooter } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 
-const safeStatus: ThreatStatusType = {
-    status: 'Safe',
-    last_scan: new Date().toISOString(),
-    details: 'No threats detected in the last scan.',
-};
-
-const threatStatus: ThreatStatusType = {
-    status: 'Threat Detected',
-    last_scan: new Date().toISOString(),
-    details: 'Potential SQL injection attempt detected.',
-};
-
 export function ThreatStatus() {
   const [status, setStatus] = useState<ThreatStatusType | null>(null);
   const [isThreat, setIsThreat] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
 
   useEffect(() => {
-    const generateStatus = () => {
-        const randomStatus = Math.random() > 0.8 ? threatStatus : safeStatus;
-        randomStatus.last_scan = new Date().toISOString();
-        setStatus(randomStatus);
-        const threatDetected = randomStatus.status === "Threat Detected";
-        if (threatDetected && !isThreat) {
-            setShowAlert(true);
+    const fetchStatus = async () => {
+        try {
+            const response = await fetch(process.env.NEXT_PUBLIC_THREAT_API!);
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            const newStatus: ThreatStatusType = await response.json();
+            
+            const threatDetected = newStatus.status === "Threat Detected";
+            if (threatDetected && !isThreat) {
+                setShowAlert(true);
+            }
+            setStatus(newStatus);
+            setIsThreat(threatDetected);
+        } catch (error) {
+            console.error("Failed to fetch threat status:", error);
         }
-        setIsThreat(threatDetected);
     };
     
-    generateStatus();
-    const interval = setInterval(generateStatus, 5000);
+    fetchStatus();
+    const interval = setInterval(fetchStatus, 5000);
 
     return () => clearInterval(interval);
   }, [isThreat]);

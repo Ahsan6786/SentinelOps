@@ -42,31 +42,32 @@ export function MetricsDashboard() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const generateMetrics = () => {
-      const now = new Date();
-      const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      const randomCpu = Math.random() * 100;
-      const randomMemory = Math.random() * 100;
-      
-      const newMetrics: SystemMetrics = {
-        cpu: randomCpu,
-        memory: randomMemory,
-        requests: metrics.requests + Math.floor(Math.random() * 10),
-        errors: metrics.errors + (Math.random() > 0.95 ? 1 : 0),
-      };
+    const fetchMetrics = async () => {
+      try {
+        const response = await fetch(process.env.NEXT_PUBLIC_METRICS_API!);
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        const newMetrics: SystemMetrics = await response.json();
 
-      setMetrics(newMetrics);
-      setCpuHistory(prev => [...prev.slice(-29), { time, cpu: parseFloat(newMetrics.cpu.toFixed(1)) }]);
-      setMemoryHistory(prev => [...prev.slice(-29), { time, memory: parseFloat(newMetrics.memory.toFixed(1)) }]);
-      
-      if (loading) setLoading(false);
+        const now = new Date();
+        const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        
+        setMetrics(newMetrics);
+        setCpuHistory(prev => [...prev.slice(-29), { time, cpu: parseFloat(newMetrics.cpu.toFixed(1)) }]);
+        setMemoryHistory(prev => [...prev.slice(-29), { time, memory: parseFloat(newMetrics.memory.toFixed(1)) }]);
+      } catch (error) {
+        console.error("Failed to fetch metrics:", error);
+      } finally {
+        if (loading) setLoading(false);
+      }
     };
     
-    generateMetrics(); // Initial call
-    const interval = setInterval(generateMetrics, 3000);
+    fetchMetrics(); // Initial call
+    const interval = setInterval(fetchMetrics, 3000);
 
     return () => clearInterval(interval);
-  }, [loading, metrics.requests, metrics.errors]);
+  }, [loading]);
 
   if (loading) {
     return (

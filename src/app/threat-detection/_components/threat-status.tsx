@@ -19,7 +19,8 @@ export function ThreatStatus() {
         try {
             const response = await fetch('/api/threat');
             if (!response.ok) {
-                throw new Error('Network response was not ok');
+                console.error('Network response was not ok');
+                return;
             }
             const newStatus: ThreatStatusType = await response.json();
             
@@ -38,7 +39,7 @@ export function ThreatStatus() {
     const interval = setInterval(fetchStatus, 5000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [isThreat]);
 
   if (!status) {
     return (

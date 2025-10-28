@@ -46,7 +46,8 @@ export function MetricsDashboard() {
       try {
         const response = await fetch('/api/metrics');
         if (!response.ok) {
-          throw new Error('Network response was not ok');
+          console.error('Network response was not ok');
+          return;
         }
         const newMetrics: SystemMetrics = await response.json();
 

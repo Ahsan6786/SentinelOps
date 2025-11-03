@@ -3,14 +3,11 @@
 import {
   Sheet,
   SheetContent,
-  SheetHeader,
-  SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { PanelLeft } from "lucide-react";
 import { AppSidebarContent } from "./app-sidebar-content";
-import { Logo } from "../logo";
 
 export function MobileSidebar() {
   return (
@@ -22,11 +19,6 @@ export function MobileSidebar() {
         </Button>
       </SheetTrigger>
       <SheetContent side="left" className="sm:max-w-xs p-0" withCloseButton={false}>
-         <SheetHeader className="border-b p-4">
-          <SheetTitle>
-            <Logo />
-          </SheetTitle>
-        </SheetHeader>
         <AppSidebarContent />
       </SheetContent>
     </Sheet>

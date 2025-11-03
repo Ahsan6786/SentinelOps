@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Shield, ShieldAlert, ShieldCheck } from "lucide-react";
+import { Shield, ShieldAlert, ShieldCheck, WifiOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { ThreatStatus as ThreatStatusType } from "@/types";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -13,12 +13,14 @@ export function ThreatStatus() {
   const [status, setStatus] = useState<ThreatStatusType | null>(null);
   const [isThreat, setIsThreat] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchStatus = async () => {
         try {
             const response = await fetch('https://sentinelops-backend-3.onrender.com/threat');
             if (!response.ok) {
+                setError('Failed to fetch system status. The backend service may be temporarily unavailable.');
                 console.error('Network response was not ok');
                 return;
             }
@@ -30,7 +32,9 @@ export function ThreatStatus() {
             }
             setStatus(newStatus);
             setIsThreat(threatDetected);
+            setError(null); // Clear error on successful fetch
         } catch (error) {
+            setError('Failed to fetch system status. Please check your network connection.');
             console.error("Failed to fetch threat status:", error);
         }
     };
@@ -40,6 +44,25 @@ export function ThreatStatus() {
 
     return () => clearInterval(interval);
   }, [isThreat]);
+  
+  if (error && !status) {
+    return (
+        <Card className="glass-card h-full border-destructive">
+            <CardHeader>
+                <CardTitle className="flex items-center gap-2 font-headline">
+                    <Shield className="h-6 w-6 text-primary" />
+                    System Status
+                </CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-col items-center justify-center text-center pt-8">
+                <WifiOff className="h-12 w-12 text-destructive" />
+                <h2 className="text-xl font-bold text-destructive mt-4">Connection Error</h2>
+                <p className="text-muted-foreground mt-2 text-sm">{error}</p>
+            </CardContent>
+        </Card>
+    )
+  }
+
 
   if (!status) {
     return (
@@ -94,6 +117,7 @@ export function ThreatStatus() {
                 <p className="text-xs text-muted-foreground mt-4">
                 Last scan: {new Date(status.last_scan).toLocaleString()}
                 </p>
+                 {error && <p className="text-xs text-destructive mt-4">{error}</p>}
             </CardContent>
         </Card>
 

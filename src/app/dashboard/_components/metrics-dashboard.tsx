@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/chart";
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
 import type { SystemMetrics } from "@/types";
-import { Cpu, AlertTriangle, GitBranch, MemoryStick } from "lucide-react";
+import { Cpu, AlertTriangle, GitBranch, MemoryStick, WifiOff } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const initialMetrics: SystemMetrics = {
@@ -40,12 +40,14 @@ export function MetricsDashboard() {
   const [cpuHistory, setCpuHistory] = useState<{ time: string; cpu: number }[]>([]);
   const [memoryHistory, setMemoryHistory] = useState<{ time: string; memory: number }[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchMetrics = async () => {
       try {
         const response = await fetch('https://sentinelops-backend-3.onrender.com/metrics-json');
         if (!response.ok) {
+          setError("Failed to fetch metrics. The service may be down.");
           console.error('Network response was not ok');
           return;
         }
@@ -57,7 +59,9 @@ export function MetricsDashboard() {
         setMetrics(newMetrics);
         setCpuHistory(prev => [...prev.slice(-29), { time, cpu: parseFloat(newMetrics.cpu.toFixed(1)) }]);
         setMemoryHistory(prev => [...prev.slice(-29), { time, memory: parseFloat(newMetrics.memory.toFixed(1)) }]);
+        setError(null);
       } catch (error) {
+        setError("Failed to fetch metrics. Check your network connection.");
         console.error("Failed to fetch metrics:", error);
       } finally {
         if (loading) setLoading(false);
@@ -80,8 +84,29 @@ export function MetricsDashboard() {
     )
   }
 
+  if (error && cpuHistory.length === 0) {
+    return (
+      <Card className="glass-card md:col-span-2 lg:col-span-4 border-destructive">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <WifiOff className="h-6 w-6 text-destructive" />
+            Metrics Unavailable
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="text-center py-10">
+          <p className="text-muted-foreground">{error}</p>
+        </CardContent>
+      </Card>
+    )
+  }
+
   return (
     <div className="grid gap-6">
+       {error && (
+        <div className="rounded-lg border border-destructive bg-destructive/10 p-3 text-sm text-destructive-foreground">
+          <p>{error} Displaying last known data.</p>
+        </div>
+      )}
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         <Card className="glass-card">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">

@@ -48,7 +48,6 @@ export function MetricsDashboard() {
         const response = await fetch('https://sentinelops-backend-3.onrender.com/metrics-json');
         if (!response.ok) {
           setError("Failed to fetch metrics. The service may be down.");
-          console.error('Network response was not ok');
           return;
         }
         const newMetrics: SystemMetrics = await response.json();

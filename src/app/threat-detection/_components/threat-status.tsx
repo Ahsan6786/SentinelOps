@@ -21,7 +21,6 @@ export function ThreatStatus() {
             const response = await fetch('https://sentinelops-backend-3.onrender.com/threat');
             if (!response.ok) {
                 setError('Failed to fetch system status. The backend service may be temporarily unavailable.');
-                console.error('Network response was not ok');
                 return;
             }
             const newStatus: ThreatStatusType = await response.json();

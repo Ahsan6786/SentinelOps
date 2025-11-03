@@ -12,7 +12,7 @@ import {
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
-import { Home, LayoutDashboard, ShieldAlert, FileText } from "lucide-react";
+import { Home, LayoutDashboard, ShieldAlert, FileText, Settings } from "lucide-react";
 
 const navItems = [
   { href: "/", label: "Home", icon: Home },
@@ -26,7 +26,7 @@ export function AppSidebarContent() {
 
   return (
     <>
-      <SidebarHeader className="p-4 flex items-center justify-between">
+      <SidebarHeader className="p-4 flex items-center justify-between border-b">
         <div className="flex items-center gap-2">
             <Logo />
         </div>

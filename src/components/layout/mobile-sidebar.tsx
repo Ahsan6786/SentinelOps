@@ -22,6 +22,11 @@ export function MobileSidebar() {
         </Button>
       </SheetTrigger>
       <SheetContent side="left" className="sm:max-w-xs p-0" withCloseButton={false}>
+         <SheetHeader className="border-b p-4">
+          <SheetTitle>
+            <Logo />
+          </SheetTitle>
+        </SheetHeader>
         <AppSidebarContent />
       </SheetContent>
     </Sheet>

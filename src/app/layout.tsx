@@ -3,6 +3,7 @@ import './globals.css';
 import { AppShell } from '@/components/layout/app-shell';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
+import { Analytics } from "@vercel/analytics/react"
 
 export const metadata: Metadata = {
   title: 'SentinelOps',
@@ -33,10 +34,9 @@ export default function RootLayout({
           'font-body antialiased min-h-screen'
         )}
       >
-        <div className="relative flex min-h-screen flex-col">
-          <AppShell>{children}</AppShell>
-        </div>
+        <AppShell>{children}</AppShell>
         <Toaster />
+        <Analytics />
       </body>
     </html>
   );

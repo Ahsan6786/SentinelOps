@@ -12,9 +12,7 @@ import {
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
-import { Home, LayoutDashboard, ShieldAlert, FileText, PanelLeft } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useSidebar } from "@/components/ui/sidebar";
+import { Home, LayoutDashboard, ShieldAlert, FileText } from "lucide-react";
 
 const navItems = [
   { href: "/", label: "Home", icon: Home },
@@ -25,7 +23,6 @@ const navItems = [
 
 export function AppSidebarContent() {
   const pathname = usePathname();
-  const { isMobile, toggleSidebar } = useSidebar();
 
   return (
     <>
@@ -35,7 +32,6 @@ export function AppSidebarContent() {
         </div>
         <div className="group-data-[collapsible=icon]:hidden">
             <SidebarTrigger className="md:flex hidden" />
-            {isMobile && <Button variant="ghost" size="icon" onClick={toggleSidebar}><PanelLeft /></Button>}
         </div>
       </SidebarHeader>
       <SidebarContent>

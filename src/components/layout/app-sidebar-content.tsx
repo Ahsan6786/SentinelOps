@@ -11,7 +11,7 @@ import {
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
-import { Home, LayoutDashboard, ShieldAlert, FileText, Settings, PanelLeft } from "lucide-react";
+import { Home, LayoutDashboard, ShieldAlert, FileText, PanelLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSidebar } from "@/components/ui/sidebar";
 
@@ -20,7 +20,6 @@ const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/threat-detection", label: "Threat Detection", icon: ShieldAlert },
   { href: "/reports", label: "Reports", icon: FileText },
-  { href: "/admin", label: "Admin Panel", icon: Settings },
 ];
 
 export function AppSidebarContent() {

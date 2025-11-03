@@ -8,7 +8,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <AppSidebarContent />
             <SidebarRail />
         </Sidebar>
-        <SidebarInset className="min-h-[100svh]">
+        <SidebarInset>
             {children}
         </SidebarInset>
     </SidebarProvider>

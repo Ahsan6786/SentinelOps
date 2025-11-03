@@ -33,7 +33,9 @@ export default function RootLayout({
           'font-body antialiased min-h-screen'
         )}
       >
-        <AppShell>{children}</AppShell>
+        <div className="relative flex min-h-screen flex-col">
+          <AppShell>{children}</AppShell>
+        </div>
         <Toaster />
       </body>
     </html>

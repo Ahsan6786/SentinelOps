@@ -37,12 +37,12 @@ export default function ReportsPage() {
 
 
   return (
-    <div className="container mx-auto p-4 md:p-8">
+    <div className="container mx-auto py-6 px-4 md:px-8">
       <PageHeader
         title="Reports"
         description="Generate and view weekly summaries of system performance and security events."
       />
-      <div className="grid gap-8">
+      <div className="grid gap-8 lg:grid-cols-2">
         <WeeklySummary />
         <Card className="glass-card">
           <CardHeader>
@@ -51,16 +51,16 @@ export default function ReportsPage() {
               Get detailed weekly reports and the latest system logs.
             </CardDescription>
           </CardHeader>
-          <CardContent className="flex flex-wrap gap-4">
-            <Button onClick={() => handleDownload('pdf')}>
+          <CardContent className="flex flex-col sm:flex-row gap-4">
+            <Button onClick={() => handleDownload('pdf')} className="w-full sm:w-auto">
               <Download className="mr-2 h-4 w-4" />
               Download PDF
             </Button>
-            <Button variant="secondary" onClick={() => handleDownload('csv')}>
+            <Button variant="secondary" onClick={() => handleDownload('csv')} className="w-full sm:w-auto">
               <Download className="mr-2 h-4 w-4" />
               Download CSV
             </Button>
-            <Button variant="outline" onClick={() => handleDownload('log')}>
+            <Button variant="outline" onClick={() => handleDownload('log')} className="w-full sm:w-auto">
               <Download className="mr-2 h-4 w-4" />
               Download Logs
             </Button>

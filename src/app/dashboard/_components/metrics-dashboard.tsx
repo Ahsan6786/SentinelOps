@@ -44,7 +44,7 @@ export function MetricsDashboard() {
   useEffect(() => {
     const fetchMetrics = async () => {
       try {
-        const response = await fetch('/api/metrics');
+        const response = await fetch('https://sentinelops-backend-3.onrender.com/metrics-json');
         if (!response.ok) {
           console.error('Network response was not ok');
           return;

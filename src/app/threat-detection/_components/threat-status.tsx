@@ -17,7 +17,7 @@ export function ThreatStatus() {
   useEffect(() => {
     const fetchStatus = async () => {
         try {
-            const response = await fetch('/api/threat');
+            const response = await fetch('https://sentinelops-backend-3.onrender.com/threat');
             if (!response.ok) {
                 console.error('Network response was not ok');
                 return;

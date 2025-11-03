@@ -42,22 +42,6 @@ const nextConfig = {
       },
     ];
   },
-  async rewrites() {
-    return [
-      {
-        source: '/api/metrics',
-        destination: 'https://sentinelops-backend-2.onrender.com/metrics',
-      },
-      {
-        source: '/api/threat',
-        destination: 'https://sentinelops-backend-2.onrender.com/threat',
-      },
-      {
-        source: '/api/reports',
-        destination: 'https://sentinelops-backend-2.onrender.com/reports',
-      },
-    ];
-  },
 };
 
 module.exports = nextConfig;

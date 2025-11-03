@@ -22,7 +22,7 @@ export default function ReportsPage() {
         break;
       case 'log':
         url = 'https://sentinelops-backend-3.onrender.com/reports';
-        filename = `sentinelops_logs_${new Date().toISOString().split('T')[0]}.log`;
+        filename = `sentinelops_logs_${new IDate().toISOString().split('T')[0]}.log`;
         break;
     }
 
@@ -37,7 +37,7 @@ export default function ReportsPage() {
 
 
   return (
-    <div className="container mx-auto py-6 px-4 md:px-8">
+    <div className="container mx-auto p-0 sm:p-4 md:p-6">
       <PageHeader
         title="Reports"
         description="Generate and view weekly summaries of system performance and security events."

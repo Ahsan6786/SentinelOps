@@ -7,7 +7,7 @@ interface PageHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export function PageHeader({ title, description, className, ...props }: PageHeaderProps) {
   return (
-    <div className={cn("mb-8", className)} {...props}>
+    <div className={cn("mb-8 px-4 sm:px-0", className)} {...props}>
       <h1 className="text-3xl font-bold tracking-tight font-headline text-foreground sm:text-4xl">
         {title}
       </h1>

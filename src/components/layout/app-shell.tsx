@@ -11,7 +11,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </Sidebar>
         <SidebarInset>
             <Header />
-            <main className="flex-1 p-4 md:p-8 pt-6">
+            <main className="flex-1 pt-6">
               {children}
             </main>
         </SidebarInset>

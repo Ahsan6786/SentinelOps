@@ -4,7 +4,7 @@ import { ThreatStatus } from "./_components/threat-status";
 
 export default function ThreatDetectionPage() {
   return (
-    <div className="container mx-auto py-6 px-4 md:px-8">
+    <div className="container mx-auto p-0 sm:p-4 md:p-6">
       <PageHeader
         title="AI Threat Detection"
         description="Leverage AI to monitor for threats and generate actionable security alerts."

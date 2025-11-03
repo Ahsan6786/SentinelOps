@@ -68,7 +68,7 @@ export function MetricsDashboard() {
     const interval = setInterval(fetchMetrics, 3000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [loading]);
 
   if (loading) {
     return (
@@ -132,7 +132,7 @@ export function MetricsDashboard() {
           </CardHeader>
           <CardContent>
             <ChartContainer config={chartConfig} className="h-[200px] w-full">
-              <AreaChart data={cpuHistory} margin={{ left: -20, right: 10, top: 10, bottom: 0 }}>
+              <AreaChart data={cpuHistory} margin={{ left: 0, right: 16, top: 10, bottom: 0 }}>
                 <defs>
                   <linearGradient id="fillCpu" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.8} />
@@ -153,7 +153,7 @@ export function MetricsDashboard() {
           </CardHeader>
           <CardContent>
             <ChartContainer config={chartConfig} className="h-[200px] w-full">
-               <AreaChart data={memoryHistory} margin={{ left: -20, right: 10, top: 10, bottom: 0 }}>
+               <AreaChart data={memoryHistory} margin={{ left: 0, right: 16, top: 10, bottom: 0 }}>
                  <defs>
                   <linearGradient id="fillMemory" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="hsl(var(--accent))" stopOpacity={0.8} />

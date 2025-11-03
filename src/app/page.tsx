@@ -25,17 +25,17 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       <main className="flex-grow">
-        <section className="relative py-24 md:py-40 text-center">
+        <section className="relative py-20 md:py-32 text-center">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold font-headline tracking-tighter bg-clip-text text-transparent bg-gradient-to-br from-foreground to-muted-foreground">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-headline tracking-tighter bg-clip-text text-transparent bg-gradient-to-br from-foreground to-muted-foreground">
               SentinelOps
             </h1>
-            <p className="mt-6 max-w-xl mx-auto text-lg md:text-xl text-muted-foreground">
+            <p className="mt-6 max-w-xl mx-auto text-lg text-muted-foreground">
               The Future of DevSecOps is Here. AI-Powered Monitoring and Threat
               Detection for Unparalleled Security and Performance.
             </p>
             <div className="mt-10 flex justify-center">
-              <Button asChild size="lg" className="text-lg px-8 py-6">
+              <Button asChild size="lg">
                 <Link href="/dashboard">
                     Go to Dashboard <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>

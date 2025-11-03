@@ -11,8 +11,8 @@ const features = [
   },
   {
     icon: <ShieldCheck className="h-8 w-8 text-primary" />,
-    title: 'AI Threat Detection',
-    description: 'Leverage AI to proactively identify and neutralize security threats before they can impact your infrastructure.',
+    title: 'Advanced Threat Detection',
+    description: 'Proactively identify and neutralize security threats before they can impact your infrastructure.',
   },
   {
     icon: <FileText className="h-8 w-8 text-primary" />,
@@ -31,7 +31,7 @@ export default function Home() {
               SentinelOps
             </h1>
             <p className="mt-6 max-w-xl mx-auto text-lg text-muted-foreground">
-              The Future of DevSecOps is Here. AI-Powered Monitoring and Threat
+              The Future of DevSecOps is Here. Automated Monitoring and Threat
               Detection for Unparalleled Security and Performance.
             </p>
             <div className="mt-10 flex justify-center">

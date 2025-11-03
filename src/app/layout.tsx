@@ -7,7 +7,7 @@ import { Analytics } from "@vercel/analytics/react"
 
 export const metadata: Metadata = {
   title: 'SentinelOps',
-  description: 'AI-Powered DevSecOps Platform',
+  description: 'Advanced DevSecOps Platform',
 };
 
 export default function RootLayout({

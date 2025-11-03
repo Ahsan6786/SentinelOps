@@ -34,7 +34,7 @@ export function AlertGenerator() {
       });
       setAlert(result);
       toast({
-        title: "AI Alert Generated",
+        title: "Alert Generated",
         description: "A new security alert has been successfully generated.",
       });
     } catch (error) {
@@ -57,7 +57,7 @@ export function AlertGenerator() {
           Automated Alert Generation
         </CardTitle>
         <CardDescription>
-          Use AI to analyze system anomalies and generate a proactive security alert.
+          Analyze system anomalies and generate a proactive security alert.
         </CardDescription>
       </CardHeader>
       <CardContent>

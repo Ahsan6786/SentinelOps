@@ -1,5 +1,4 @@
 import { PageHeader } from "@/components/shared/page-header";
-import { AlertGenerator } from "./_components/alert-generator";
 import { ThreatStatus } from "./_components/threat-status";
 
 export default function ThreatDetectionPage() {
@@ -9,12 +8,9 @@ export default function ThreatDetectionPage() {
         title="Threat Detection"
         description="Monitor for threats and generate actionable security alerts."
       />
-      <div className="grid gap-8 lg:grid-cols-5">
-        <div className="lg:col-span-2">
+      <div className="grid gap-8">
+        <div className="max-w-md mx-auto w-full">
           <ThreatStatus />
-        </div>
-        <div className="lg:col-span-3">
-            <AlertGenerator />
         </div>
       </div>
     </div>
